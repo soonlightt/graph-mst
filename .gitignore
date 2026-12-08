@@ -1,0 +1,5 @@
+main
+main.dSYM/
+fuzz_report.md
+test.py
+.DS_Store
