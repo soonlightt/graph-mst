@@ -194,3 +194,92 @@ MSTResult Graph::kruskalMST() {
 
   return result;
 }
+
+DynamicArray<int> Graph::dfsInOrder(int start) const {
+  DynamicArray<int> order;
+  int n = static_cast<int>(vertexNames.getSize());
+  if (start < 0 || start >= n) return order;
+
+  DynamicArray<bool> visited(n);
+  DynamicArray<bool> added(n);
+  DynamicArray<int> nextChild(n);
+  for (int i = 0; i < n; ++i) {
+    visited[i] = false;
+    added[i] = false;
+    nextChild[i] = 0;
+  }
+
+  Stack<int> stack;
+  visited[start] = true;
+  stack.push(start);
+
+  while (!stack.isEmpty()) {
+    int u = stack.top();
+    if (nextChild[u] > 0 && !added[u]) {
+      order.push_back(u);
+      added[u] = true;
+    }
+
+    int nextV = -1;
+    while (nextChild[u] < static_cast<int>(adjacencyList[u].getSize())) {
+      int candidate = adjacencyList[u][nextChild[u]++].to;
+      if (!visited[candidate]) {
+        nextV = candidate;
+        break;
+      }
+    }
+
+    if (nextV != -1) {
+      visited[nextV] = true;
+      stack.push(nextV);
+    } else {
+      if (!added[u]) {
+        order.push_back(u);
+        added[u] = true;
+      }
+      stack.pop();
+    }
+  }
+
+  return order;
+}
+
+DynamicArray<int> Graph::dfsPostOrder(int start) const {
+  DynamicArray<int> order;
+  int n = static_cast<int>(vertexNames.getSize());
+  if (start < 0 || start >= n) return order;
+
+  DynamicArray<bool> visited(n);
+  DynamicArray<int> nextChild(n);
+  for (int i = 0; i < n; ++i) {
+    visited[i] = false;
+    nextChild[i] = 0;
+  }
+
+  Stack<int> stack;
+  visited[start] = true;
+  stack.push(start);
+
+  while (!stack.isEmpty()) {
+    int u = stack.top();
+
+    int nextV = -1;
+    while (nextChild[u] < static_cast<int>(adjacencyList[u].getSize())) {
+      int candidate = adjacencyList[u][nextChild[u]++].to;
+      if (!visited[candidate]) {
+        nextV = candidate;
+        break;
+      }
+    }
+
+    if (nextV != -1) {
+      visited[nextV] = true;
+      stack.push(nextV);
+    } else {
+      stack.pop();
+      order.push_back(u);
+    }
+  }
+
+  return order;
+}

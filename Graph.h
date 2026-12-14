@@ -45,6 +45,9 @@ class Graph {
   Graph(const DynamicArray<std::string>& names, const DynamicArray<DynamicArray<int>>& matrix);
 
   DynamicArray<int> bfs(int start) const;
+  DynamicArray<int> dfsInOrder(int start) const;
+  DynamicArray<int> dfsPostOrder(int start) const;
+
   DynamicArray<int> dfs(int start) const;
   bool isConnected() const;
 
